@@ -666,7 +666,7 @@ class MdPetVincRepresentantRN extends InfraRN
 
                 if ($objUnidadeDTO->getStrSinAtivo() == 'S' && $objUnidadeDTO->getStrSinEnvioProcesso() == 'S') {
                     $arrUnidadeProcesso = $objMdPetIntimacaoRN->verificarUnidadeAberta(array($objProcedimentoDTO, $objUnidadeDTO->getNumIdUnidade()));
-                    if (count($arrUnidadeProcesso) == 0) {
+                    if (is_array($arrUnidadeProcesso) && count($arrUnidadeProcesso) == 0) {
                         $idUnidadeAberta = $objMdPetIntimacaoRN->reabrirUnidade(array($objProcedimentoDTO, $objUnidadeDTO->getNumIdUnidade()));
                         if (is_numeric($idUnidadeAberta)) {
                             $arrUnidadeProcesso = $objMdPetIntimacaoRN->verificarUnidadeAberta(array($objProcedimentoDTO, $idUnidadeAberta));
@@ -691,7 +691,7 @@ class MdPetVincRepresentantRN extends InfraRN
                     }
 
                // 2) Última aberta
-                } else if (count($arrUnidadeProcesso) == 0) {
+                } else if (is_array($arrUnidadeProcesso) && count($arrUnidadeProcesso) == 0) {
                     $arrUnidadeProcesso = $this->retornaUltimaUnidadeProcessoAberto(array($this->getProcedimentoDTO()->getDblIdProcedimento()));
                 }
 
@@ -1594,7 +1594,7 @@ class MdPetVincRepresentantRN extends InfraRN
 
             if ($objUnidadeDTO->getStrSinAtivo() == 'S' && $objUnidadeDTO->getStrSinEnvioProcesso() == 'S') {
                 $arrUnidadeProcesso = $objMdPetIntimacaoRN->verificarUnidadeAberta(array($objProcedimentoDTO, $objUnidadeDTO->getNumIdUnidade()));
-                if (count($arrUnidadeProcesso) == 0) {
+                if (is_array($arrUnidadeProcesso) && count($arrUnidadeProcesso) == 0) {
                     $idUnidadeAberta = $objMdPetIntimacaoRN->reabrirUnidade(array($objProcedimentoDTO, $objUnidadeDTO->getNumIdUnidade()));
                     if (is_numeric($idUnidadeAberta)) {
                         $arrUnidadeProcesso = $objMdPetIntimacaoRN->verificarUnidadeAberta(array($objProcedimentoDTO, $idUnidadeAberta));
@@ -1619,7 +1619,7 @@ class MdPetVincRepresentantRN extends InfraRN
                 }
 
                 // 2) ltima aberta
-            } else if (count($arrUnidadeProcesso) == 0) {
+            } else if (is_array($arrUnidadeProcesso) && count($arrUnidadeProcesso) == 0) {
                 $arrUnidadeProcesso = $this->retornaUltimaUnidadeProcessoAberto(array($this->getProcedimentoDTO()->getDblIdProcedimento()));
             }
 
@@ -2168,7 +2168,7 @@ class MdPetVincRepresentantRN extends InfraRN
 
             if ($objUnidadeDTO->getStrSinAtivo() == 'S' && $objUnidadeDTO->getStrSinEnvioProcesso() == 'S') {
                 $arrUnidadeProcesso = $objMdPetIntimacaoRN->verificarUnidadeAberta(array($objProcedimentoDTO, $objUnidadeDTO->getNumIdUnidade()));
-                if (count($arrUnidadeProcesso) == 0) {
+                if (is_array($arrUnidadeProcesso) && count($arrUnidadeProcesso) == 0) {
                     $idUnidadeAberta = $objMdPetIntimacaoRN->reabrirUnidade(array($objProcedimentoDTO, $objUnidadeDTO->getNumIdUnidade()));
                     if (is_numeric($idUnidadeAberta)) {
                         $arrUnidadeProcesso = $objMdPetIntimacaoRN->verificarUnidadeAberta(array($objProcedimentoDTO, $idUnidadeAberta));
@@ -2193,7 +2193,7 @@ class MdPetVincRepresentantRN extends InfraRN
                 }
 
                 // 2) ÚLTIMA ABERTA
-            } else if (count($arrUnidadeProcesso) == 0) {
+            } else if (is_array($arrUnidadeProcesso) && count($arrUnidadeProcesso) == 0) {
                 $arrUnidadeProcesso = $this->retornaUltimaUnidadeProcessoAberto(array($this->getProcedimentoDTO()->getDblIdProcedimento()));
             }
 
